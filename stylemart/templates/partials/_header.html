@@ -1,0 +1,24 @@
+<header>
+    <div class="logo-container">
+        <div class="logo">
+            <i class="fas fa-shopping-bag"></i>
+            StyleMart
+        </div>
+    </div>
+
+    <nav id="categories">
+        <ul>
+            {% for category in categories %}
+            <li>
+                <a href="{% url 'category_products' category.slug %}">
+                    <i class="{{ category.icon }}"></i> {{ category.name }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    <div id="home-button">
+        <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+    </div>
+</header>
